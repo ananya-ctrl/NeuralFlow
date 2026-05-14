@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+ml-platform/node_modules/
+
+# Python venv
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+
+# Environment variables
+.env
+backend/.env
+
+# Build output
+ml-platform/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
