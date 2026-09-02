@@ -38,8 +38,10 @@ export default function HomePage() {
       </div>
 
       {/* ── Hero ── */}
-      <section className="relative pt-36 pb-24 px-6">
-        <div className="max-w-5xl mx-auto text-center">
+      <section className="relative px-6 pb-24 pt-36">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.02fr_.98fr]">
+
+          <div className="text-center lg:text-left">
 
           {/* Badge */}
           <div className="inline-flex items-center gap-2 mb-8 animate-fade-up"
@@ -50,7 +52,7 @@ export default function HomePage() {
 
           {/* Headline */}
           <h1
-            className="text-[clamp(2.8rem,8vw,6rem)] font-bold leading-[0.95] tracking-tight mb-6 animate-fade-up delay-100"
+            className="mb-6 text-[clamp(3rem,7vw,6.4rem)] font-bold leading-[0.9] tracking-[-.06em] animate-fade-up delay-100"
             style={{ animationFillMode: 'both' }}>
             <span className="text-text">Train ML models</span>
             <br />
@@ -66,14 +68,14 @@ export default function HomePage() {
             </span>
           </h1>
 
-          <p className="text-subtle text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200"
+          <p className="text-subtle mx-auto mb-10 max-w-2xl text-lg leading-relaxed animate-fade-up delay-200 md:text-xl lg:mx-0"
             style={{ animationFillMode: 'both' }}>
             Upload your dataset, choose an algorithm, and get fully trained models with evaluation metrics,
             visualizations, and plain-english explanations — in under a minute.
           </p>
 
           {/* CTA */}
-          <div className="flex items-center justify-center gap-4 animate-fade-up delay-300"
+          <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-up delay-300 lg:justify-start"
             style={{ animationFillMode: 'both' }}>
             <Link to="/signup"
               className="btn-accent flex items-center gap-2 px-7 py-3.5 rounded-xl text-[15px] font-semibold">
@@ -88,15 +90,43 @@ export default function HomePage() {
           </div>
 
           {/* Stats bar */}
-          <div className="mt-16 inline-flex items-center gap-0 panel-card overflow-hidden animate-fade-up delay-400"
+          <div className="mt-14 grid w-full grid-cols-2 overflow-hidden rounded-2xl border border-border bg-panel/40 animate-fade-up delay-400 sm:inline-grid sm:w-auto sm:grid-cols-4"
             style={{ animationFillMode: 'both' }}>
             {stats.map((s, i) => (
               <div key={i}
-                className={`px-8 py-4 flex flex-col items-center gap-0.5 ${i < stats.length - 1 ? 'border-r border-border' : ''}`}>
+                className={`flex flex-col items-center gap-0.5 px-6 py-4 sm:px-7 ${i < stats.length - 1 ? 'sm:border-r sm:border-border' : ''} ${i < 2 ? 'border-b border-border sm:border-b-0' : ''}`}>
                 <span className="font-bold text-2xl text-accent">{s.val}</span>
                 <span className="text-muted text-xs">{s.label}</span>
               </div>
             ))}
+          </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-xl animate-fade-up delay-300" style={{ animationFillMode: 'both' }}>
+            <div className="absolute -inset-8 rounded-full bg-accent/10 blur-3xl" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-border bg-[var(--card-bg)] p-3 shadow-2xl backdrop-blur-2xl">
+              <div className="flex items-center justify-between border-b border-border px-4 py-3">
+                <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-red-400/80"/><span className="h-2.5 w-2.5 rounded-full bg-amber-400/80"/><span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80"/></div>
+                <span className="font-mono text-[10px] uppercase tracking-[.18em] text-muted">Experiment workspace</span>
+                <span className="flex items-center gap-1.5 text-[10px] text-neon"><span className="h-1.5 w-1.5 rounded-full bg-neon shadow-[0_0_8px_var(--neon)]"/> Ready</span>
+              </div>
+              <div className="grid gap-3 p-3 sm:grid-cols-[.8fr_1.2fr]">
+                <div className="space-y-3">
+                  <div className="rounded-2xl border border-border bg-surface/40 p-4">
+                    <p className="mb-3 text-[10px] font-semibold uppercase tracking-[.16em] text-muted">Pipeline</p>
+                    {[['01','Dataset uploaded','#60a5fa'],['02','Random Forest','#22d3ee'],['03','Model trained','#818cf8']].map(([n,label,color],i)=><div key={label} className="relative flex items-center gap-3 py-2.5"><span className="flex h-7 w-7 items-center justify-center rounded-lg font-mono text-[10px]" style={{color,background:`${color}14`,border:`1px solid ${color}30`}}>{n}</span><span className="text-xs text-subtle">{label}</span>{i<2&&<span className="absolute left-[13px] top-[34px] h-3 w-px bg-border"/>}</div>)}
+                  </div>
+                  <div className="rounded-2xl border border-border bg-surface/40 p-4"><p className="text-[10px] uppercase tracking-[.16em] text-muted">Training time</p><p className="mt-2 font-mono text-2xl font-bold text-text">08.42<span className="ml-1 text-xs font-normal text-muted">sec</span></p></div>
+                </div>
+                <div className="rounded-2xl border border-border bg-surface/40 p-5">
+                  <div className="flex items-start justify-between"><div><p className="text-[10px] uppercase tracking-[.16em] text-muted">Model accuracy</p><p className="mt-1 text-3xl font-bold text-text">94.8%</p></div><span className="badge-neon">+6.2%</span></div>
+                  <div className="mt-7 flex h-36 items-end gap-2">
+                    {[42,58,48,72,63,84,76,94,88,98].map((h,i)=><div key={i} className="flex-1 rounded-t-md bg-gradient-to-t from-blue-600/30 to-cyan-400" style={{height:`${h}%`,opacity:.52+i*.045}} />)}
+                  </div>
+                  <div className="mt-4 flex items-center justify-between border-t border-border pt-4"><span className="text-xs text-muted">Validation score</span><span className="font-mono text-sm text-neon">0.9482</span></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
