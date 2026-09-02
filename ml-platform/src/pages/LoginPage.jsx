@@ -30,25 +30,36 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="auth-shell">
       <div className="fixed inset-0 bg-grid-pattern bg-grid" />
       <div className="orb w-[500px] h-[500px] top-[-100px] right-[-100px]"
         style={{ background: 'radial-gradient(circle, rgba(108,142,255,0.1) 0%, transparent 70%)' }} />
       <div className="orb w-[400px] h-[400px] bottom-[-100px] left-[-100px]"
         style={{ background: 'radial-gradient(circle, rgba(0,229,195,0.07) 0%, transparent 70%)' }} />
 
+      <section className="auth-story">
+        <div className="relative z-10"><span className="badge-neon">ML workspace</span></div>
+        <div className="relative z-10 max-w-2xl">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[.22em] text-neon">Continue your workflow</p>
+          <h2 className="text-text text-[clamp(3rem,6vw,5.8rem)] font-bold leading-[.94] tracking-[-.055em]">From raw data<br/><span style={{ background: 'var(--gradient-hero)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>to real insight.</span></h2>
+          <p className="text-subtle mt-7 max-w-xl text-lg leading-relaxed">Return to your experiments, compare model performance, and keep learning from every run.</p>
+        </div>
+        <div className="relative z-10 flex gap-8 text-sm text-muted"><span>10 algorithms</span><span>3 problem types</span><span>Automated pipeline</span></div>
+      </section>
+
+      <div className="auth-form-wrap">
       <div className="relative w-full max-w-md animate-fade-up" style={{ animationFillMode: 'both' }}>
-        <div className="flex items-center justify-center gap-2.5 mb-8">
+        <div className="mb-8 flex items-center justify-center gap-2.5 lg:hidden">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center"
             style={{ background: 'linear-gradient(135deg, #6c8eff, #00e5c3)' }}>
             <Cpu size={18} className="text-white" />
           </div>
-          <span className="font-display font-700 text-2xl text-white">
+          <span className="font-display font-700 text-text text-2xl">
             Neural<span style={{ color: '#6c8eff' }}>Flow</span>
           </span>
         </div>
 
-        <div className="panel-card neon-border p-8">
+        <div className="panel-card neon-border p-7 sm:p-9">
           <div className="h-[1px] mb-8 relative overflow-hidden rounded">
             <div style={{
               position: 'absolute', inset: 0,
@@ -97,7 +108,7 @@ export default function LoginPage() {
             <Link to="/signup" className="text-accent hover:text-accent/80 transition-colors">Create one</Link>
           </p>
         </div>
-      </div>
+      </div></div>
     </div>
   )
 }
