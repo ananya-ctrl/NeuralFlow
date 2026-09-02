@@ -310,6 +310,20 @@ export default function Navbar() {
           </div>
         </div>
       </nav>
+
+      {isAuthenticated && (
+        <nav className="mobile-nav-dock" aria-label="Mobile navigation">
+          {navLinks.map(({ to, label, icon: Icon }) => {
+            const active = location.pathname === to
+            return (
+              <Link key={to} to={to} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
+                <Icon size={17} />
+                <span>{label === 'New Experiment' ? 'Experiment' : label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+      )}
     </header>
   )
 }

@@ -39,25 +39,36 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden py-12">
+    <div className="auth-shell">
       <div className="fixed inset-0 bg-grid-pattern bg-grid" />
       <div className="orb w-[600px] h-[600px] top-[-150px] left-[-150px]"
         style={{ background: 'radial-gradient(circle, rgba(0,229,195,0.09) 0%, transparent 70%)' }} />
       <div className="orb w-[400px] h-[400px] bottom-[-100px] right-[-100px]"
         style={{ background: 'radial-gradient(circle, rgba(108,142,255,0.09) 0%, transparent 70%)' }} />
 
+      <section className="auth-story">
+        <div className="relative z-10"><span className="badge-accent">Start building</span></div>
+        <div className="relative z-10 max-w-2xl">
+          <p className="mb-5 font-mono text-xs uppercase tracking-[.22em] text-accent">Your ML lab, simplified</p>
+          <h2 className="text-text text-[clamp(3rem,6vw,5.6rem)] font-bold leading-[.94] tracking-[-.055em]">Train. Compare.<br/><span style={{ background: 'var(--gradient-hero)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Understand.</span></h2>
+          <p className="text-subtle mt-7 max-w-xl text-lg leading-relaxed">Create your workspace and turn datasets into trained models, visualizations, and explanations without wrestling with setup.</p>
+        </div>
+        <p className="relative z-10 text-sm text-muted">A guided workflow from upload to evaluation.</p>
+      </section>
+
+      <div className="auth-form-wrap py-28">
       <div className="relative w-full max-w-md animate-fade-up" style={{ animationFillMode: 'both' }}>
-        <div className="flex items-center justify-center gap-2.5 mb-8">
+        <div className="mb-8 flex items-center justify-center gap-2.5 lg:hidden">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center"
             style={{ background: 'linear-gradient(135deg, #6c8eff, #00e5c3)' }}>
             <Cpu size={18} className="text-white" />
           </div>
-          <span className="font-display font-700 text-2xl text-white">
+          <span className="font-display font-700 text-text text-2xl">
             Neural<span style={{ color: '#6c8eff' }}>Flow</span>
           </span>
         </div>
 
-        <div className="panel-card neon-border p-8">
+        <div className="panel-card neon-border p-7 sm:p-9">
           <div className="h-[1px] mb-8 relative overflow-hidden rounded">
             <div style={{
               position: 'absolute', inset: 0,
@@ -138,7 +149,7 @@ export default function SignupPage() {
             <Link to="/login" className="text-accent hover:text-accent/80 transition-colors">Sign in</Link>
           </p>
         </div>
-      </div>
+      </div></div>
     </div>
   )
 }
